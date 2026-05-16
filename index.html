@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesyonel Tesisat Ustası | İzmir 7/24 Sıhhi Tesisat Hizmetleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* GENEL AYARLAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 1. HERO (GİRİŞ) BÖLÜMÜ & SLIDER */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .bg-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 44, 87, 0.8), rgba(0, 20, 40, 0.85));
+            z-index: 2;
+        }
+
+        /* ÖN PLANDAKİ ANA KART */
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 30px;
+            border-radius: 24px;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #00c853;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 200, 83, 0.3);
+        }
+
+        .badge-active {
+            display: inline-block;
+            background-color: #00c853;
+            color: #fff;
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* BUTON GRUBU */
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebd56;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-call {
+            background-color: #007bb6;
+            color: #fff;
+        }
+
+        .btn-call:hover {
+            background-color: #006699;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 182, 0.4);
+        }
+
+        .btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* 2. HİZMETLERİMİZ BÖLÜMÜ */
+        .services-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #002c57;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-bottom: 4px solid #007bb6;
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 123, 182, 0.1);
+            color: #007bb6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px auto;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background-color: #007bb6;
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #002c57;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 3. ÖZELLİKLER & GÜVEN ALANI */
+        .features-bar {
+            background-color: #002c57;
+            color: #fff;
+            padding: 50px 20px;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: #00c853;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #b0c4de;
+        }
+
+        /* FOOTER (ALT BİLGİ) */
+        footer {
+            background-color: #111;
+            color: #888;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        footer p strong {
+            color: #fff;
+        }
+
+        /* ANİMASYONLAR */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.5); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(0, 200, 83, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 200, 83, 0); }
+        }
+
+        /* MOBIL UYUMLULUK (RESPONSIVE) */
+        @media (max-width: 600px) {
+            .hero-content {
+                padding: 30px 20px;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+            .btn {
+                width: 100%;
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="bg-slider">
+            <div class="slide active" style="background-image: url('foto1.jpg');"></div>
+            <div class="slide" style="background-image: url('foto2.jpg');"></div>
+            <div class="slide" style="background-image: url('foto3.jpg');"></div>
+        </div>
+        
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+            <span class="badge-active"><i class="fa-solid var(--fa-blink) fa-circle"></i> 7/24 Aktif Hizmet</span>
+            <img src="baba.jpg" alt="Tesisat Ustası" class="profile-img">
+            
+            <h1>[Ramazan Usta]</h1>
+            <p>İzmir genelinde profesyonel sıhhi tesisat, montaj, tıkanıklık açma ve acil onarım çözümleri. Kırmadan, dökmeden son teknoloji cihazlarla hızlı usta desteği!</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/905438566605?text=Merhaba%20ustam,%20tesisat%20arızası%20için%20ulaşmıştım." class="btn btn-whatsapp" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp'tan Yaz
+                </a>
+                <a href="tel:05438566605" class="btn btn-call">
+                    <i class="fa-solid fa-phone"></i> Ustayı Hemen Ara
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2 class="section-title">Neler Yapıyoruz?</h2>
+        <p class="section-subtitle">Tüm tesisat sorunlarınıza profesyonel ve kalıcı çözümler üretiyoruz.</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-droplet-slash"></i></div>
+                <h3>Su Kaçağı Tespiti</h3>
+                <p>Akustik dinleme cihazları ve termal kameralarla evinizi kırmadan noktasal kaçak tespiti yapıyoruz.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-faucet"></i></div>
+                <h3>Sıhhi Tesisat Onarım</h3>
+                <p>Musluk, batarya, vana değişimi, boru hatları yenileme ve her türlü tamirat işleri.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                <h3>Petek & Kombi Bakımı</h3>
+                <p>Kış aylarına hazırlık için özel makineler ve ilaçlarla petek temizliği, performans artırma.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-wrench"></i></div>
+                <h3>Güneş enerjisi</h3>
+                <p>Daha hızlı su ısıtma sistemi,Su kaçaklarının kontrol edilmesi,Eski boruların değiştirilmesi,Arızalı parçaların onarılması,Isı kaybı yapan bölgelerin düzeltilmesi,Uzun ömürlü kullanım,Sıcak su ihtiyacını karşılar</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <i class="fa-solid fa-bolt"></i>
+                <h4>Hızlı Servis</h4>
+                <p>İzmir içi acil durumlarda en kısa sürede kapınızdayız.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-user-shield"></i>
+                <h4>Güvenilir İşçilik</h4>
+                <p>Yılların getirdiği tecrübeyle garantili ve temiz iş teslimi.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <h4>Uygun Fiyat</h4>
+                <p>Kaliteli hizmeti, bütçenizi sarsmayacak fiyatlarla sunuyoruz.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>[Sarp Isı]</strong> - Tüm Hakları Saklıdır.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #555;">Hizmet Bölgesi: İzmir ve Tüm İlçeleri</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // 5 saniyede bir fotoğraflar yumuşakça değişir
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, slideInterval);
+    </script>
+</body>
+</html>
